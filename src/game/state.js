@@ -1,0 +1,66 @@
+(() => {
+  const $ = (s) => document.querySelector(s);
+
+  window.FP = {
+    $: $,
+    CONST: {
+      TURN: -1.03,
+      PT: -0.48,
+      HEART:
+        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>',
+      PERSON:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>',
+    },
+    // state: 0 fishing (fails), 1 jetski arrives + turn, 2 hop + drag, 3 sits, 4 open, 5 menu, 6 free look/interact, 7 put rod down
+    state: {
+      yaw: 0,
+      pitch: 0,
+      t: 0,
+      st: -1,
+      drag: 0,
+      lx: 0,
+      ly: 0,
+      sx: 0,
+      sy: 0,
+      mxp: innerWidth / 2,
+      myp: innerHeight / 2,
+      turnFrom: 0,
+      pitchFrom: 0,
+      patT: 0,
+      patSide: 1,
+      patTarget: "orange",
+      opened: 0,
+      sparkleT: 0,
+      bqK: 0,
+      sadT: 0,
+      catK: -1,
+      lock: 0,
+      happy: 0,
+      cy0: 0,
+      cp0: 0,
+      bbPlay: 0,
+      bbStarted: 0,
+      soundOn: true,
+      masterVol: 1,
+      musicVol: 1,
+      yesStage: "",
+      yesT: 0,
+      heartT: 0,
+      sunsetK: 0,
+      petalT: 0,
+      dateShown: 0,
+      camZBase: -3.8,
+      camYBase: 1.15,
+    },
+    dom: {
+      hint: document.getElementById("hint"),
+      menu: document.getElementById("menu"),
+    },
+    scene: {},
+    world: {},
+    entities: {},
+    audio: {},
+    music: {},
+    ui: {},
+  };
+})();

@@ -1,0 +1,226 @@
+.journal-book {
+  position: relative;
+  width: min(94vw, 760px);
+  max-height: 92vh;
+  background: linear-gradient(135deg, #5d3a24, #3b2214);
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px #000a, inset 0 1px 2px #ffffff26;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  color: var(--ink);
+}
+
+.journal-book .x {
+  top: 16px;
+  right: 20px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.journal-spread {
+  display: grid;
+  grid-template-columns: 1fr 14px 1fr;
+  background: #fdf6e4;
+  border-radius: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: min(62vh, 520px);
+  max-height: calc(92vh - 82px);
+  box-shadow: inset 0 0 24px #c7ab7a55;
+}
+
+.journal-spine {
+  background: linear-gradient(
+    to right,
+    #00000014,
+    #00000038 50%,
+    #00000014
+  );
+}
+
+.journal-page {
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 27px,
+    #d8c8a855 27px 28px
+  );
+  min-width: 0;
+}
+
+.journal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5px solid #c9b18a;
+  padding-bottom: 6px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #7c5c3e;
+}
+
+.journal-page.right .journal-header {
+  padding-right: 36px;
+}
+
+.journal-title {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.journal-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.journal-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 12px;
+  font-style: italic;
+  color: #8c7154;
+  font-size: 14px;
+}
+
+.ph {
+  position: relative;
+  background: #fffdf8;
+  padding: 6px 6px 8px;
+  box-shadow: 0 3px 10px #0003;
+  border-radius: 3px;
+  border: 1px solid #e6dbc4;
+  font-size: 12px;
+  text-align: center;
+  transform: rotate(-1.4deg);
+  transition: transform 0.2s ease;
+}
+
+.ph:nth-child(even) {
+  transform: rotate(1.6deg);
+}
+
+.ph:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.ph::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 44px;
+  height: 13px;
+  background: #f0d797b8;
+  box-shadow: 0 1px 2px #0002;
+}
+
+.ph .im {
+  aspect-ratio: 1;
+  background: #231c18;
+  border: 2px solid #2b221c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c8ad7a;
+  overflow: hidden;
+}
+
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph svg {
+  width: 38%;
+}
+
+.ph-date {
+  font-size: 10px;
+  color: #8c7154;
+  letter-spacing: 0.04em;
+  margin-top: 5px;
+}
+
+.ph-cap {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+.ph-note {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #6b5340;
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.ph.couple .im.couple-im {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.journal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #fff7e6;
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+
+.jb {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.jb:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .journal-spread {
+    grid-template-columns: 1fr;
+  }
+  .journal-spine {
+    height: 8px;
+    background: linear-gradient(to bottom, #00000014, #0000002a, #00000014);
+  }
+  .journal-page.left .journal-header {
+    padding-right: 36px;
+  }
+  .journal-page.right .journal-header {
+    padding-right: 0;
+  }
+}

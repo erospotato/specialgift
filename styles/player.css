@@ -1,0 +1,711 @@
+#pl {
+  position: fixed;
+  left: 50%;
+  bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: linear-gradient(168deg, #1b4b63 0%, #113346 58%, #0c2432 100%);
+  color: #f4ead5;
+  border: 2px solid #5a95c4;
+  border-radius: 14px;
+  padding: 11px 13px 14px;
+  display: none;
+  flex-direction: column;
+  width: min(94vw, 430px);
+  min-width: 274px;
+  min-height: 210px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: "Space Grotesk", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  box-shadow:
+    0 18px 44px rgba(5, 14, 22, 0.72),
+    inset 0 1px 0 rgba(255, 244, 223, 0.24),
+    inset 0 -2px 0 rgba(4, 16, 24, 0.75);
+  z-index: 35;
+}
+
+.pl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(90, 149, 196, 0.28);
+  flex-shrink: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+#pl.dragging .pl-top {
+  cursor: grabbing;
+}
+
+.pl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #d7e8f5;
+  text-shadow: 0 1px 2px #0008;
+}
+
+.pl-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2f4e60;
+  border: 1px solid #091b26;
+  box-shadow: inset 0 1px 1px #000a;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+#pl.playing .pl-led {
+  background: #ff5555;
+  box-shadow:
+    0 0 9px #ff5555e6,
+    inset 0 1px 1px #ffd0d0;
+}
+
+.pl-top-r {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pl-mode {
+  font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #081a24;
+  border: 1px solid #2b5973;
+  color: #88b5d1;
+}
+
+#pl.playing .pl-mode {
+  color: #ffb36b;
+  border-color: #c96f32;
+  text-shadow: 0 0 6px rgba(255, 179, 107, 0.45);
+}
+
+#pclose {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid #3c6e8e;
+  background: #0b2230;
+  color: #cfe2f0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 2px 0 #06141c;
+  cursor: pointer;
+}
+
+#pclose:hover {
+  background: #173f55;
+  color: #fff4df;
+  border-color: #ffb36b;
+}
+
+#pclose:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Physical Cassette Bay */
+.pl-cassette {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 10px;
+  padding: 9px 11px 10px;
+  background: linear-gradient(180deg, #0b212e 0%, #071720 100%);
+  border: 1.5px solid #356786;
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(164, 212, 240, 0.16);
+}
+
+.pl-screws span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #b5d2e6, #35586d);
+  opacity: 0.75;
+}
+
+.pl-screws span:nth-child(1) { top: 5px; left: 5px; }
+.pl-screws span:nth-child(2) { top: 5px; right: 5px; }
+.pl-screws span:nth-child(3) { bottom: 5px; left: 5px; }
+.pl-screws span:nth-child(4) { bottom: 5px; right: 5px; }
+
+.pl-tape-label {
+  border-radius: 6px 6px 3px 3px;
+  padding: 6px 10px 7px;
+  background: linear-gradient(180deg, #f6ecda 0%, #eadac0 100%);
+  border: 1px solid #b88a56;
+  border-bottom: 4px solid #e8884a;
+  box-shadow: inset 0 1px 0 #fffaf0;
+  margin-bottom: 7px;
+}
+
+.pl-label-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
+  color: #8a5126;
+  margin-bottom: 1px;
+}
+
+#ptitle {
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  color: #22160e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-window {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #061219 0%, #0d2330 55%, #07161f 100%);
+  border: 1.5px solid #2b546c;
+  box-shadow: inset 0 3px 8px #000c;
+}
+
+.tape-pack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.reel-svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+  transform-origin: center center;
+  animation: tape-spin 2.2s linear infinite;
+  animation-play-state: paused;
+}
+
+.reel-r {
+  animation-duration: 2.55s;
+}
+
+#pl.playing .reel-svg {
+  animation-play-state: running;
+}
+
+@keyframes tape-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tape-bridge {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(16, 45, 62, 0.55), rgba(6, 17, 24, 0.92));
+  border: 1px solid #26485d;
+  overflow: hidden;
+}
+
+.tape-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 8px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    #2e1d12 0%,
+    #4c301c 35%,
+    #2e1d12 70%,
+    #4c301c 100%
+  );
+  border-top: 1px solid #6b4528;
+  border-bottom: 1px solid #1a0f08;
+  opacity: 0.9;
+}
+
+#pl.playing .tape-ribbon {
+  background-size: 28px 100%;
+  animation: tape-glide 0.45s linear infinite;
+}
+
+@keyframes tape-glide {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
+.tape-pin {
+  position: relative;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5efe3, #5f7a8c);
+  border: 1px solid #132836;
+}
+
+/* Digital VFD Counter + Live VU Meter Strip */
+.pl-readout {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.pl-digits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #06141c;
+  border: 1px solid #2b546c;
+  box-shadow: inset 0 2px 6px #000a;
+}
+
+.pl-counter {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.dig-lbl {
+  font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: #6a9bb7;
+}
+
+.dig-val {
+  font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #ffb36b;
+  text-shadow: 0 0 8px rgba(232, 136, 74, 0.55);
+}
+
+.pl-time-lcd {
+  font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: #7ee3d1;
+  text-shadow: 0 0 8px rgba(67, 198, 168, 0.42);
+  white-space: nowrap;
+}
+
+.pl-vu {
+  flex: 1;
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #06141c;
+  border: 1px solid #2b546c;
+  box-shadow: inset 0 2px 6px #000a;
+}
+
+.vu-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vu-ch {
+  font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9px;
+  color: #6a9bb7;
+  width: 8px;
+  flex-shrink: 0;
+}
+
+.vu-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+}
+
+.vu-bar {
+  height: 5px;
+  border-radius: 1.5px;
+  background: #142f3f;
+  transition: background 0.07s ease, box-shadow 0.07s ease;
+}
+
+.vu-bar.on {
+  background: #3fc7aa;
+  box-shadow: 0 0 5px rgba(63, 199, 170, 0.55);
+}
+
+.vu-bar.warm.on {
+  background: #ffb36b;
+  box-shadow: 0 0 6px rgba(255, 179, 107, 0.65);
+}
+
+.vu-bar.peak.on {
+  background: #ff5555;
+  box-shadow: 0 0 6px rgba(255, 85, 85, 0.72);
+}
+
+/* Track Seek Bar */
+.pl-prog {
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+#pseek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #e8884a var(--p, 0%),
+    #0b2230 var(--p, 0%)
+  );
+  border: 1px solid #2b546c;
+  outline: none;
+  touch-action: pan-x;
+  cursor: pointer;
+}
+
+#pseek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: #fff4df;
+  border: 1.5px solid #c96824;
+  box-shadow: 0 1px 4px #000a;
+  cursor: pointer;
+}
+
+#pseek::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: #fff4df;
+  border: 1.5px solid #c96824;
+  box-shadow: 0 1px 4px #000a;
+  cursor: pointer;
+}
+
+/* Tracklist Bay */
+.plist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 8px 0 9px;
+  padding: 5px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  background: #081a24;
+  border: 1px solid #2b546c;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 8px #0008;
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: #3a7091 #07151e;
+}
+
+.plist::-webkit-scrollbar {
+  width: 6px;
+}
+
+.plist::-webkit-scrollbar-track {
+  background: #07151e;
+  border-radius: 6px;
+}
+
+.plist::-webkit-scrollbar-thumb {
+  background: #3a7091;
+  border-radius: 6px;
+}
+
+.plist::-webkit-scrollbar-thumb:hover {
+  background: #5a95c4;
+}
+
+#pl button.track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  background: transparent;
+  color: #c9deed;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.14s ease;
+}
+
+#pl button.track:hover {
+  background: rgba(90, 149, 196, 0.22);
+  border-left-color: rgba(255, 179, 107, 0.8);
+  color: #fff6e6;
+  transform: translateX(3px);
+}
+
+#pl button.track .tnum {
+  font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: #77a7c4;
+  min-width: 20px;
+}
+
+#pl button.track .tname {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#pl button.track .tart {
+  color: #84adc5;
+  font-weight: 500;
+}
+
+#pl button.track .tplay {
+  font-size: 10px;
+  color: #ffb36b;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#pl button.track:hover .tplay {
+  opacity: 0.9;
+  transform: translateX(0);
+}
+
+#pl button.track.active .tplay {
+  display: none;
+}
+
+#pl button.track .teq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+#pl.playing button.track.active .teq {
+  display: inline-flex;
+}
+
+#pl button.track .teq span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ffb36b;
+  animation: eqbar 0.58s ease-in-out infinite alternate;
+}
+
+#pl button.track .teq span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+#pl button.track .teq span:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+@keyframes eqbar {
+  from { height: 3px; }
+  to { height: 11px; }
+}
+
+#pl button.track.active {
+  background: linear-gradient(90deg, rgba(232, 136, 74, 0.28), rgba(232, 136, 74, 0.06));
+  border-left-color: #ffb36b;
+  color: #fff4df;
+  font-weight: 700;
+}
+
+#pl button.track.active .tnum {
+  color: #ffb36b;
+}
+
+/* Chunky Mechanical Piano-Key Transport Controls */
+#pl .pc {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  padding: 6px;
+  border-radius: 9px;
+  background: #06141c;
+  border: 1px solid #2b546c;
+  box-shadow: inset 0 3px 8px #000a;
+}
+
+#pl .pc button {
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 10px 10px 9px;
+  white-space: nowrap;
+  min-width: 0;
+  border-radius: 6px;
+  border: 1px solid #b8ab96;
+  border-top-color: #fff7ea;
+  background: linear-gradient(180deg, #f3ead8 0%, #d8cbb4 100%);
+  color: #162e3c;
+  box-shadow:
+    0 5px 0 #0a202c,
+    0 6px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 #ffffff;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease;
+}
+
+#pl .pc button:hover {
+  background: linear-gradient(180deg, #faf4e8 0%, #e4d8c3 100%);
+}
+
+#pl .pc button:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #0a202c,
+    inset 0 1px 0 #ffffffb0;
+}
+
+#pl .pc button.pp-main {
+  flex: 1.35 1 0;
+  padding: 10px 16px 9px;
+  border-color: #a8561e;
+  border-top-color: #ffdcb3;
+  background: linear-gradient(180deg, #ffb668 0%, #df7a32 100%);
+  color: #211004;
+  box-shadow:
+    0 5px 0 #5b290a,
+    0 6px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 240, 214, 0.8);
+}
+
+#pl .pc button.pp-main:hover {
+  background: linear-gradient(180deg, #ffc482 0%, #e7863f 100%);
+}
+
+#pl .pc button.pp-main.is-playing {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, #e57e34 0%, #c8621c 100%);
+  color: #fff5e4;
+  box-shadow:
+    0 2px 0 #5b290a,
+    0 0 14px rgba(255, 179, 107, 0.38),
+    inset 0 2px 4px rgba(34, 15, 4, 0.25);
+}
+
+/* Compact & Mini responsive states when resized */
+#pl.compact .pl-window {
+  display: none;
+}
+
+#pl.compact .pl-vu {
+  display: none;
+}
+
+#pl.compact .pl-digits {
+  flex: 1;
+}
+
+#pl.compact .pc {
+  gap: 4px;
+}
+
+#pl.compact .pc button {
+  flex: 1 1 0;
+  padding: 8px 4px;
+  font-size: 11px;
+}
+
+#pl.compact .pc button.pp-main {
+  flex: 1.5 1 0;
+  padding: 8px 6px;
+}
+
+#pl.mini .plist {
+  display: none;
+}
+
+#pl.mini .pl-prog {
+  margin-bottom: 8px;
+}
+
+.pl-resize {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 15px;
+  height: 15px;
+  cursor: nwse-resize;
+  touch-action: none;
+  opacity: 0.72;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 2.5px,
+    #77a7c4 2.5px 4px
+  );
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.pl-resize:hover {
+  opacity: 1;
+}
