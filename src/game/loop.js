@@ -250,10 +250,25 @@
     return 0.1 * (1 - u) + Math.sin(Math.PI * u) * 0.5;
   };
 
+    let fishPh = -1;
+  function fishSfx(n, u) {
+    const ph = u < 2 ? 0 : u < 2.5 ? 1 : u < 2.9 ? 2 : u < 3.9 ? 3 : u < 4.6 ? 4 : 5;
+    const key = n * 10 + ph;
+    if (key === fishPh) return;
+    fishPh = key;
+    if (ph === 1) audio.nibble();
+    else if (ph === 2) audio.reel();
+    else if (ph === 3) audio.catchJunk();
+    else if (ph === 4) audio.whoosh();
+    else if (ph === 5) audio.splash();
+  }
+
   function fish(tt) {
     const T = 5;
     const n = Math.floor(tt / T);
-    const u = tt % T;
+        const u = tt % T;
+    fishSfx(n, u);
+    
     const now = performance.now();
     let rx = 0.4;
     let sl = 0;

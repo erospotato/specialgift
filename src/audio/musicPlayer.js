@@ -8,6 +8,9 @@
   let ti = 0;
   let demoU;
 
+  let fadeTimer;
+  let trackGain = 1;
+
   function demoWav() {
     const sr = 16000;
     const N = [392, 440, 523.25, 587.33, 659.25, 587.33, 523.25, 440];
@@ -378,8 +381,6 @@
 
   $("#pclose").onclick = () => (plEl.style.display = "none");
 
-  let fadeTimer;
-  let trackGain = 1;
 
   function applyVolume() {
     music.muted = !state.soundOn;

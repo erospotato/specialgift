@@ -532,3 +532,63 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+#m4 .card {
+  max-width: 720px;
+  max-height: 92vh;
+  padding: 36px 48px 32px;
+  scrollbar-width: none;
+}
+#m4 .card::-webkit-scrollbar {
+  display: none;
+}
+
+#m4 .bigheart {
+  width: 56px;
+  margin-bottom: 4px;
+}
+
+#m4 #qt {
+  margin: 14px 0 18px !important;
+}
+
+#m4 .qvoice {
+  margin: 4px auto 18px;
+}
+#m4 #qvoice-msg:empty {
+  display: none;
+}
+#m4 #qvoice-msg {
+  margin: -8px 0 14px;
+}
+
+#m4 #qx {
+  font-size: 18px !important;
+  line-height: 1.7 !important;
+  margin: 0 auto;
+  max-width: 600px;
+}
+#m4 #qx p {
+  margin: 0 0 20px;
+}
+#m4 #qx p:last-child {
+  margin-bottom: 0;
+}
+
+#m4 .qbtns {
+  gap: 20px;
+  margin-top: 32px;
+}
+
+#m4 #qm {
+  margin-top: 20px !important;
+}
+
+@media (max-width: 480px) {
+  #m4 .card {
+    padding: 28px 22px 24px;
+  }
+  #m4 #qx {
+    font-size: 16px !important;
+  }
+}

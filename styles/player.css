@@ -1,11 +1,13 @@
+/* ===== Boombox player — warm plum / gold palette ===== */
+
 #pl {
   position: fixed;
   left: 50%;
   bottom: calc(58px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  background: linear-gradient(168deg, #1b4b63 0%, #113346 58%, #0c2432 100%);
+  background: linear-gradient(168deg, #24476e 0%, #17304f 58%, #0e1f35 100%);
   color: #f4ead5;
-  border: 2px solid #5a95c4;
+  border: 2px solid #7fb2e5;
   border-radius: 14px;
   padding: 11px 13px 14px;
   display: none;
@@ -20,11 +22,13 @@
   font-family: "Space Grotesk", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   font-size: 13px;
   box-shadow:
-    0 18px 44px rgba(5, 14, 22, 0.72),
-    inset 0 1px 0 rgba(255, 244, 223, 0.24),
-    inset 0 -2px 0 rgba(4, 16, 24, 0.75);
+    0 18px 44px rgba(3, 10, 20, 0.75),
+    inset 0 1px 0 rgba(220, 236, 251, 0.2),
+    inset 0 -2px 0 rgba(3, 10, 20, 0.7);
   z-index: 35;
 }
+
+/* ---------- title bar ---------- */
 
 .pl-top {
   display: flex;
@@ -32,7 +36,7 @@
   justify-content: space-between;
   margin-bottom: 9px;
   padding-bottom: 7px;
-  border-bottom: 1px solid rgba(90, 149, 196, 0.28);
+  border-bottom: 1px solid rgba(127, 178, 229, 0.3);
   flex-shrink: 0;
   cursor: grab;
   user-select: none;
@@ -47,11 +51,10 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
   font-weight: 700;
   font-size: 11px;
   letter-spacing: 0.14em;
-  color: #d7e8f5;
+  color: #dcecfb;
   text-shadow: 0 1px 2px #0008;
 }
 
@@ -59,17 +62,17 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2f4e60;
-  border: 1px solid #091b26;
+  background: #2f5a86;
+  border: 1px solid #0b1a2c;
   box-shadow: inset 0 1px 1px #000a;
   transition: background 0.2s, box-shadow 0.2s;
 }
 
 #pl.playing .pl-led {
-  background: #ff5555;
+  background: #8ec5ff;
   box-shadow:
-    0 0 9px #ff5555e6,
-    inset 0 1px 1px #ffd0d0;
+    0 0 9px #8ec5ffe6,
+    inset 0 1px 1px #e4f2ff;
 }
 
 .pl-top-r {
@@ -84,15 +87,15 @@
   letter-spacing: 0.12em;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #081a24;
-  border: 1px solid #2b5973;
-  color: #88b5d1;
+  background: #0b1a2c;
+  border: 1px solid #2f5a86;
+  color: #8fb7de;
 }
 
 #pl.playing .pl-mode {
-  color: #ffb36b;
-  border-color: #c96f32;
-  text-shadow: 0 0 6px rgba(255, 179, 107, 0.45);
+  color: #9fd0ff;
+  border-color: #4f93d4;
+  text-shadow: 0 0 6px rgba(159, 208, 255, 0.45);
 }
 
 #pclose {
@@ -100,20 +103,20 @@
   height: 24px;
   padding: 0;
   border-radius: 6px;
-  border: 1px solid #3c6e8e;
-  background: #0b2230;
-  color: #cfe2f0;
+  border: 1px solid #3f6f9e;
+  background: #0b1a2c;
+  color: #dcecfb;
   font: inherit;
   font-size: 16px;
   line-height: 1;
-  box-shadow: 0 2px 0 #06141c;
+  box-shadow: 0 2px 0 #07101e;
   cursor: pointer;
 }
 
 #pclose:hover {
-  background: #173f55;
+  background: #1d4268;
   color: #fff4df;
-  border-color: #ffb36b;
+  border-color: #9fd0ff;
 }
 
 #pclose:active {
@@ -121,17 +124,18 @@
   box-shadow: none;
 }
 
-/* Physical Cassette Bay */
+/* ---------- cassette bay ---------- */
+
 .pl-cassette {
   position: relative;
   flex-shrink: 0;
   border-radius: 10px;
   padding: 9px 11px 10px;
-  background: linear-gradient(180deg, #0b212e 0%, #071720 100%);
-  border: 1.5px solid #356786;
+  background: linear-gradient(180deg, #0e1f35 0%, #09152a 100%);
+  border: 1.5px solid #3f6f9e;
   box-shadow:
     inset 0 4px 12px rgba(0, 0, 0, 0.72),
-    0 1px 0 rgba(164, 212, 240, 0.16);
+    0 1px 0 rgba(188, 216, 242, 0.14);
 }
 
 .pl-screws span {
@@ -139,7 +143,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #b5d2e6, #35586d);
+  background: radial-gradient(circle at 35% 35%, #bcd8f2, #3f6f9e);
   opacity: 0.75;
 }
 
@@ -152,8 +156,8 @@
   border-radius: 6px 6px 3px 3px;
   padding: 6px 10px 7px;
   background: linear-gradient(180deg, #f6ecda 0%, #eadac0 100%);
-  border: 1px solid #b88a56;
-  border-bottom: 4px solid #e8884a;
+  border: 1px solid #8aa9c9;
+  border-bottom: 4px solid #3f8fe0;
   box-shadow: inset 0 1px 0 #fffaf0;
   margin-bottom: 7px;
 }
@@ -165,12 +169,11 @@
   font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 9.5px;
   letter-spacing: 0.11em;
-  color: #8a5126;
+  color: #2e5a86;
   margin-bottom: 1px;
 }
 
 #ptitle {
-  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
   font-weight: 700;
   font-size: 14.5px;
   letter-spacing: -0.01em;
@@ -187,8 +190,8 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 7px;
-  background: linear-gradient(180deg, #061219 0%, #0d2330 55%, #07161f 100%);
-  border: 1.5px solid #2b546c;
+  background: linear-gradient(180deg, #07101e 0%, #12294a 55%, #0a1a30 100%);
+  border: 1.5px solid #2f5a86;
   box-shadow: inset 0 3px 8px #000c;
 }
 
@@ -208,6 +211,14 @@
   transform-origin: center center;
   animation: tape-spin 2.2s linear infinite;
   animation-play-state: paused;
+}
+
+.reel-svg circle:first-child {
+  stroke: #3f6f9e;
+}
+
+.reel-svg g {
+  fill: #2a5f94;
 }
 
 .reel-r {
@@ -233,8 +244,12 @@
   justify-content: space-between;
   padding: 0 10px;
   border-radius: 5px;
-  background: linear-gradient(180deg, rgba(16, 45, 62, 0.55), rgba(6, 17, 24, 0.92));
-  border: 1px solid #26485d;
+  background: linear-gradient(
+    180deg,
+    rgba(60, 38, 62, 0.55),
+    rgba(18, 10, 20, 0.92)
+  );
+  border: 1px solid #2c5078;
   overflow: hidden;
 }
 
@@ -273,11 +288,12 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f5efe3, #5f7a8c);
-  border: 1px solid #132836;
+  background: radial-gradient(circle at 35% 35%, #f5efe3, #5a8cba);
+  border: 1px solid #0b1a2c;
 }
 
-/* Digital VFD Counter + Live VU Meter Strip */
+/* ---------- counter + VU meter ---------- */
+
 .pl-readout {
   display: flex;
   align-items: stretch;
@@ -293,8 +309,8 @@
   gap: 10px;
   padding: 5px 9px;
   border-radius: 6px;
-  background: #06141c;
-  border: 1px solid #2b546c;
+  background: #09152a;
+  border: 1px solid #2f5a86;
   box-shadow: inset 0 2px 6px #000a;
 }
 
@@ -308,7 +324,7 @@
   font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 8.5px;
   letter-spacing: 0.14em;
-  color: #6a9bb7;
+  color: #7fa8cf;
 }
 
 .dig-val {
@@ -316,16 +332,16 @@
   font-size: 14px;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
-  color: #ffb36b;
-  text-shadow: 0 0 8px rgba(232, 136, 74, 0.55);
+  color: #9fd0ff;
+  text-shadow: 0 0 8px rgba(120, 190, 250, 0.55);
 }
 
 .pl-time-lcd {
   font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
-  color: #7ee3d1;
-  text-shadow: 0 0 8px rgba(67, 198, 168, 0.42);
+  color: #bfe0ff;
+  text-shadow: 0 0 8px rgba(159, 208, 255, 0.4);
   white-space: nowrap;
 }
 
@@ -338,8 +354,8 @@
   gap: 4px;
   padding: 5px 8px;
   border-radius: 6px;
-  background: #06141c;
-  border: 1px solid #2b546c;
+  background: #09152a;
+  border: 1px solid #2f5a86;
   box-shadow: inset 0 2px 6px #000a;
 }
 
@@ -352,7 +368,7 @@
 .vu-ch {
   font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 9px;
-  color: #6a9bb7;
+  color: #7fa8cf;
   width: 8px;
   flex-shrink: 0;
 }
@@ -367,26 +383,27 @@
 .vu-bar {
   height: 5px;
   border-radius: 1.5px;
-  background: #142f3f;
+  background: #14304d;
   transition: background 0.07s ease, box-shadow 0.07s ease;
 }
 
 .vu-bar.on {
-  background: #3fc7aa;
-  box-shadow: 0 0 5px rgba(63, 199, 170, 0.55);
+  background: #6fb5f5;
+  box-shadow: 0 0 5px rgba(111, 181, 245, 0.55);
 }
 
 .vu-bar.warm.on {
-  background: #ffb36b;
-  box-shadow: 0 0 6px rgba(255, 179, 107, 0.65);
+  background: #8ec5ff;
+  box-shadow: 0 0 6px rgba(142, 197, 255, 0.65);
 }
 
 .vu-bar.peak.on {
-  background: #ff5555;
-  box-shadow: 0 0 6px rgba(255, 85, 85, 0.72);
+  background: #ff7a8a;
+  box-shadow: 0 0 6px rgba(255, 122, 138, 0.72);
 }
 
-/* Track Seek Bar */
+/* ---------- seek bar ---------- */
+
 .pl-prog {
   margin-top: 7px;
   flex-shrink: 0;
@@ -400,10 +417,10 @@
   border-radius: 999px;
   background: linear-gradient(
     to right,
-    #e8884a var(--p, 0%),
-    #0b2230 var(--p, 0%)
+    #8ec5ff var(--p, 0%),
+    #0b1a2c var(--p, 0%)
   );
-  border: 1px solid #2b546c;
+  border: 1px solid #2f5a86;
   outline: none;
   touch-action: pan-x;
   cursor: pointer;
@@ -412,26 +429,27 @@
 #pseek::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 13px;
-  height: 13px;
-  border-radius: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   background: #fff4df;
-  border: 1.5px solid #c96824;
+  border: 2px solid #3f8fe0;
   box-shadow: 0 1px 4px #000a;
   cursor: pointer;
 }
 
 #pseek::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
-  border-radius: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   background: #fff4df;
-  border: 1.5px solid #c96824;
+  border: 2px solid #3f8fe0;
   box-shadow: 0 1px 4px #000a;
   cursor: pointer;
 }
 
-/* Tracklist Bay */
+/* ---------- tracklist ---------- */
+
 .plist {
   display: flex;
   flex-direction: column;
@@ -442,13 +460,13 @@
   padding: 5px;
   overflow-y: auto;
   touch-action: pan-y;
-  background: #081a24;
-  border: 1px solid #2b546c;
+  background: #0b1a2c;
+  border: 1px solid #2f5a86;
   border-radius: 8px;
   box-shadow: inset 0 2px 8px #0008;
   text-align: left;
   scrollbar-width: thin;
-  scrollbar-color: #3a7091 #07151e;
+  scrollbar-color: #5a8cba #09152a;
 }
 
 .plist::-webkit-scrollbar {
@@ -456,17 +474,17 @@
 }
 
 .plist::-webkit-scrollbar-track {
-  background: #07151e;
+  background: #09152a;
   border-radius: 6px;
 }
 
 .plist::-webkit-scrollbar-thumb {
-  background: #3a7091;
+  background: #5a8cba;
   border-radius: 6px;
 }
 
 .plist::-webkit-scrollbar-thumb:hover {
-  background: #5a95c4;
+  background: #7fb2e5;
 }
 
 #pl button.track {
@@ -483,7 +501,7 @@
   font-weight: 500;
   text-align: left;
   background: transparent;
-  color: #c9deed;
+  color: #d6e8f8;
   cursor: pointer;
   transition:
     background 0.16s ease,
@@ -493,8 +511,8 @@
 }
 
 #pl button.track:hover {
-  background: rgba(90, 149, 196, 0.22);
-  border-left-color: rgba(255, 179, 107, 0.8);
+  background: rgba(127, 178, 229, 0.18);
+  border-left-color: rgba(159, 208, 255, 0.8);
   color: #fff6e6;
   transform: translateX(3px);
 }
@@ -502,7 +520,7 @@
 #pl button.track .tnum {
   font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 11.5px;
-  color: #77a7c4;
+  color: #7fa8cf;
   min-width: 20px;
 }
 
@@ -515,13 +533,13 @@
 }
 
 #pl button.track .tart {
-  color: #84adc5;
+  color: #8fb4d6;
   font-weight: 500;
 }
 
 #pl button.track .tplay {
   font-size: 10px;
-  color: #ffb36b;
+  color: #8ec5ff;
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 0.15s ease, transform 0.15s ease;
@@ -551,7 +569,7 @@
   width: 2.5px;
   height: 4px;
   border-radius: 2px;
-  background: #ffb36b;
+  background: #8ec5ff;
   animation: eqbar 0.58s ease-in-out infinite alternate;
 }
 
@@ -569,91 +587,104 @@
 }
 
 #pl button.track.active {
-  background: linear-gradient(90deg, rgba(232, 136, 74, 0.28), rgba(232, 136, 74, 0.06));
-  border-left-color: #ffb36b;
+  background: linear-gradient(
+    90deg,
+    rgba(142, 197, 255, 0.26),
+    rgba(142, 197, 255, 0.05)
+  );
+  border-left-color: #8ec5ff;
   color: #fff4df;
   font-weight: 700;
 }
 
 #pl button.track.active .tnum {
-  color: #ffb36b;
+  color: #8ec5ff;
 }
 
-/* Chunky Mechanical Piano-Key Transport Controls */
+/* ---------- transport buttons ---------- */
+
 #pl .pc {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   justify-content: center;
-  align-items: stretch;
+  align-items: center;
   flex-wrap: nowrap;
   flex-shrink: 0;
-  padding: 6px;
-  border-radius: 9px;
-  background: #06141c;
-  border: 1px solid #2b546c;
-  box-shadow: inset 0 3px 8px #000a;
+  padding: 8px;
+  border-radius: 14px;
+  background: #09152a;
+  border: 1px solid #2f5a86;
+  box-shadow: inset 0 2px 6px #0009;
 }
 
 #pl .pc button {
-  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 10px 10px 9px;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 14px;
   min-width: 0;
-  border-radius: 6px;
-  border: 1px solid #b8ab96;
-  border-top-color: #fff7ea;
-  background: linear-gradient(180deg, #f3ead8 0%, #d8cbb4 100%);
-  color: #162e3c;
+  white-space: nowrap;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 236, 251, 0.14);
+  background: linear-gradient(180deg, #2c5078 0%, #244a73 100%);
+  color: #dcecfb;
   box-shadow:
-    0 5px 0 #0a202c,
-    0 6px 8px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 #ffffff;
+    0 3px 0 #07101e,
+    inset 0 1px 0 rgba(220, 236, 251, 0.18);
   cursor: pointer;
-  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background 0.15s ease;
 }
 
 #pl .pc button:hover {
-  background: linear-gradient(180deg, #faf4e8 0%, #e4d8c3 100%);
+  background: linear-gradient(180deg, #3a6592 0%, #2d5580 100%);
+  color: #fff;
 }
 
 #pl .pc button:active {
-  transform: translateY(4px);
+  transform: translateY(3px);
   box-shadow:
-    0 1px 0 #0a202c,
-    inset 0 1px 0 #ffffffb0;
+    0 0 0 #07101e,
+    inset 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
 #pl .pc button.pp-main {
-  flex: 1.35 1 0;
-  padding: 10px 16px 9px;
-  border-color: #a8561e;
-  border-top-color: #ffdcb3;
-  background: linear-gradient(180deg, #ffb668 0%, #df7a32 100%);
-  color: #211004;
+  flex: 1.6 1 0;
+  height: 46px;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  border: 0;
+  background: linear-gradient(180deg, #7dbdff 0%, #3f8fe0 100%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(10, 40, 80, 0.5);
   box-shadow:
-    0 5px 0 #5b290a,
-    0 6px 10px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 240, 214, 0.8);
+    0 3px 0 #1f5a99,
+    0 0 16px rgba(63, 143, 224, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 #pl .pc button.pp-main:hover {
-  background: linear-gradient(180deg, #ffc482 0%, #e7863f 100%);
+  background: linear-gradient(180deg, #98cbff 0%, #5aa3ee 100%);
 }
 
+#pl .pc button.pp-main:active,
 #pl .pc button.pp-main.is-playing {
   transform: translateY(3px);
-  background: linear-gradient(180deg, #e57e34 0%, #c8621c 100%);
-  color: #fff5e4;
   box-shadow:
-    0 2px 0 #5b290a,
-    0 0 14px rgba(255, 179, 107, 0.38),
-    inset 0 2px 4px rgba(34, 15, 4, 0.25);
+    0 0 0 #1f5a99,
+    0 0 14px rgba(63, 143, 224, 0.4),
+    inset 0 2px 4px rgba(10, 40, 80, 0.35);
 }
 
-/* Compact & Mini responsive states when resized */
+/* ---------- compact & mini states (when resized) ---------- */
+
 #pl.compact .pl-window {
   display: none;
 }
@@ -667,18 +698,21 @@
 }
 
 #pl.compact .pc {
-  gap: 4px;
+  gap: 5px;
+  padding: 6px;
 }
 
 #pl.compact .pc button {
   flex: 1 1 0;
-  padding: 8px 4px;
+  height: 38px;
+  padding: 0 4px;
   font-size: 11px;
 }
 
 #pl.compact .pc button.pp-main {
   flex: 1.5 1 0;
-  padding: 8px 6px;
+  height: 40px;
+  padding: 0 6px;
 }
 
 #pl.mini .plist {
@@ -688,6 +722,8 @@
 #pl.mini .pl-prog {
   margin-bottom: 8px;
 }
+
+/* ---------- resize handle ---------- */
 
 .pl-resize {
   position: absolute;
@@ -701,7 +737,7 @@
   background: repeating-linear-gradient(
     -45deg,
     transparent 0 2.5px,
-    #77a7c4 2.5px 4px
+    #7fb2e5 2.5px 4px
   );
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
